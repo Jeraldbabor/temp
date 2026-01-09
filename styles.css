@@ -1,0 +1,432 @@
+/* ============================================
+   BASE RESET
+============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ============================================
+   COLOR VARIABLES
+============================================ */
+:root {
+    --primary-purple: #4D317D;
+    --primary-light: #7B5BA6;
+    --accent-lime: #C4D600;
+    --accent-cyan: #00B5AD;
+
+    --text-dark: #333333;
+    --text-gray: #555555;
+
+    --bg-light: #F5F5F5;
+    --white: #FFFFFF;
+
+    --warning-amber: #FFC107;
+    --isi-purple: #C42FE1;
+}
+
+/* ============================================
+   LAYOUT STRUCTURE
+============================================ */
+.page-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.main-container {
+    flex: 1;
+    display: flex;
+    position: relative;
+}
+
+/* ============================================
+   HEADER
+============================================ */
+.header {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.header-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.header-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.header-badge {
+    background-color: #7e067e;
+    color: var(--white);
+    padding: 8px 80px 8px 20px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 0 20px 500px 0;
+    letter-spacing: 0.5px;
+}
+
+.header-title {
+    position: absolute;
+    top: 90px;
+    left: 100px;
+    z-index: 5;
+}
+
+.header-title h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #29064e;
+    line-height: 1.1;
+}
+
+.header-title sup {
+    font-size: 0.6rem;
+}
+
+/* ============================================
+   LOGO
+============================================ */
+.logo-container {
+    position: absolute;
+    top: 120px;
+    right: 110px;
+    z-index: 10;
+}
+
+.header-logo {
+    max-width: 220px;
+}
+
+/* ============================================
+   NAVIGATION ARROWS - WHITE BG WITH RGB GRADIENT BORDER & ICON
+============================================ */
+.nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 80px;
+    background: white;
+    border: 2px solid;
+    border-image: linear-gradient(to right, #7e067e, #00B5AD) 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.nav-arrow svg {
+    stroke: url(#arrowGradient);
+}
+
+.nav-arrow:hover {
+    opacity: 0.85;
+}
+
+.nav-arrow-left {
+    left: 0;
+    border-radius: 0 12px 12px 0;
+    border-left: none;
+}
+
+.nav-arrow-right {
+    right: 0;
+    border-radius: 12px 0 0 12px;
+    border-right: none;
+}
+/* ============================================
+   MAIN CONTENT
+============================================ */
+.content-area {
+    position: relative;
+    flex: 1;
+    padding: 40px 40px 40px 60px;
+    background-color: #f4f7f7;
+    overflow: hidden;
+}
+
+.corner-line {
+    position: absolute;
+    inset: 2px auto auto 100px;
+    opacity: 0.40;
+    pointer-events: none;
+}
+
+
+.ai-content-placeholder {
+    min-height: 450px;
+}
+
+
+/* ============================================
+   ISI SIDEBAR – PHARMA STYLE (MATCH IMAGE)
+============================================ */
+
+/* Sidebar container */
+.sidebar {
+    width: 340px;
+    background-color: #f4f7f7;
+    border-left: 1px solid #f4f7f7;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-isi {
+    padding: 18px 18px 22px 18px;  
+    padding-right: 48px;           
+    overflow-y: auto;
+    font-family: 'Inter', sans-serif;
+}
+
+/* ISI Main Title */
+.sidebar-isi .isi-title {
+    font-size: 0.90rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #7e067e;
+    letter-spacing: 0.3px;
+    margin-bottom: 1px;
+}
+
+/* (continued) */
+.sidebar-isi .isi-continued {
+    font-size: 0.80rem;
+    font-weight: 500;
+    color: #7e067e;
+    margin-bottom: 10px;
+}
+
+/* Section title */
+.sidebar-isi .isi-section-title {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #2a0656;
+    text-transform: uppercase;
+    margin-bottom: 1px;
+    line-height: 1.1;
+}
+
+/* Section continued */
+.sidebar-isi .isi-section-continued {
+    font-size: 0.80rem;
+    color: #2a0656;
+    margin-bottom: 8px;
+}
+
+/* ISI body text */
+.sidebar-isi .isi-content {
+    font-size: 0.70rem;
+    line-height: 1.45;
+    color: #2a0656;
+}
+
+/* Bullet list */
+.sidebar-isi .isi-content ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Bullet item */
+.sidebar-isi .isi-content li {
+    position: relative;
+    padding-left: 10px;
+    margin-bottom: 6px;
+}
+
+/* Custom bullet */
+.sidebar-isi .isi-content li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #2a0656;
+}
+
+/* Bold emphasis */
+.sidebar-isi .isi-content strong {
+    font-weight: 700;
+    color: #2a0656;
+}
+
+/* =========================
+   ISI CALLOUT (FINAL)
+========================= */
+.sidebar-isi .isi-callout {
+    padding: 8px 10px;
+    margin-top: 10px;
+    max-width: 255px;            
+    font-size: 0.90rem;
+    line-height: 1.35;
+    text-align: left;
+}
+
+/* Callout main text */
+.sidebar-isi .callout-main {
+    color: #2a0656;
+    font-weight: 600;
+}
+
+/* Purple emphasis */
+.sidebar-isi .callout-purple {
+    color: #b43cd8;
+    font-weight: 600;
+}
+
+.sidebar-isi .isi-callout p {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #222;
+    line-height: 1.45;
+}
+
+/* Reference text */
+.sidebar-isi .isi-content p {
+    font-size: 0.68rem;
+    line-height: 1.45;
+    color: #555;
+}
+
+/* ============================================
+   FOOTER
+============================================ */
+.footer {
+    background-color: var(--text-dark);
+}
+
+.footer-nav {
+    display: flex;
+}
+
+.footer-nav-item {
+    flex: 1;
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 12px 8px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.footer-nav-item.home {
+    background-color: #730c74;
+    max-width: 80px;
+}
+
+.footer-nav-item.purple-dark { background-color: #bf3fb2; }
+.footer-nav-item.lime { background-color: #a6e06b; color: #333; }
+.footer-nav-item.purple-1 { background-color: #bf3fb2; }
+.footer-nav-item.purple-2 { background-color: #bf3fb2; }
+.footer-nav-item.purple-3 { background-color: #bf3fb2; }
+.footer-nav-item.cyan { background-color: #8ae6e1; color: #333; }
+.footer-nav-item.indigo { background-color: #bf3fb2; }
+.footer-nav-item.purple-4 { background-color: #bf3fb2; }
+
+/* Active state arrow pointing DOWN - with white border at the tip */
+.footer-nav-item.active::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 16px solid transparent;
+    border-right: 16px solid transparent;
+    border-top: 16px solid #ffffff;
+    z-index: 1;
+}
+
+.footer-nav-item.active::after {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid #8ae6e1;
+    z-index: 2;
+}
+
+/* Hover effect - show arrow with white border at the tip on hover */
+.footer-nav-item:not(.active):hover::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 15px solid #ffffff;
+    opacity: 0.7;
+    z-index: 1;
+}
+
+.footer-nav-item:not(.active):hover::after {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid currentColor;
+    opacity: 0.7;
+    z-index: 2;
+}
+/* ============================================
+   RESPONSIVE
+============================================ */
+@media (max-width: 1024px) {
+    .main-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        border-left: none;
+        border-top: 1px solid #e0e0e0;
+    }
+
+    .sidebar-isi {
+        max-height: 350px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-title h1 {
+        font-size: 1.75rem;
+    }
+
+    .content-area {
+        padding: 25px;
+    }
+}
